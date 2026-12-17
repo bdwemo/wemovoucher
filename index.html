@@ -442,7 +442,7 @@
                   </div>
                   <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-2xl font-black text-blue-950 tabular-nums" id="recTierDiscount">12.5%</span>
-                    <span class="text-xs font-bold text-blue-800" id="recTierFold">(875 折)</span>
+                    <span class="text-xs font-bold text-blue-800" id="recTierFold">(8.75 折)</span>
                   </div>
                   <div class="text-[11px] text-blue-800/90 mt-1 tabular-nums">
                     最高可折 <strong id="recTierAmount">$7,500</strong> • 成交 <strong id="recTierFinal">$52,500</strong>
@@ -465,7 +465,7 @@
                   </div>
                   <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-2xl font-black text-emerald-950 tabular-nums" id="recMarginDiscount">24.3%</span>
-                    <span class="text-xs font-bold text-emerald-800" id="recMarginFold">(757 折)</span>
+                    <span class="text-xs font-bold text-emerald-800" id="recMarginFold">(7.57 折)</span>
                   </div>
                   <div class="text-[11px] text-emerald-800/90 mt-1 tabular-nums">
                     最多可折 <strong id="recMarginAmount">$14,580</strong> • 成交 <strong id="recMarginFinal">$45,420</strong>
@@ -482,10 +482,10 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <label for="inputActualDiscount" class="text-xs font-bold text-slate-300">業務實際談判折扣 (% OFF)</label>
-                  <p class="text-[11px] text-slate-400">全單合併牌價統一套用此折數（例如 12.5 代表 875 折）</p>
+                  <p class="text-[11px] text-slate-400">全單合併牌價統一套用此折數（例如 12.5 代表 8.75 折）</p>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span id="actualFoldBadge" class="text-xs font-bold bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-1.5 rounded-lg tabular-nums">875 折</span>
+                  <span id="actualFoldBadge" class="text-xs font-bold bg-slate-800 text-amber-300 border border-slate-700 px-2.5 py-1.5 rounded-lg tabular-nums">8.75 折</span>
                   <div class="relative w-28">
                     <input type="number" id="inputActualDiscount" min="0" max="90" step="0.5" value="12.5"
                       class="w-full pl-3 pr-7 py-2 bg-slate-800 border border-slate-600 rounded-xl text-right text-lg font-black text-white tabular-nums focus:ring-2 focus:ring-emerald-400 outline-none" />
@@ -1011,19 +1011,19 @@
   <script>
     window.addEventListener('DOMContentLoaded', function() {
       setTimeout(function() {
-        if (window.__WEMO_VOUCHER_VER !== '3.2.2') {
+        if (window.__WEMO_VOUCHER_VER !== '3.2.3') {
           var b = document.getElementById('js-load-error-banner');
           if (b) {
             var isLocal = location.protocol === 'file:';
             b.innerHTML = isLocal
               ? '⚠️ <strong>目前為本機直接開啟 (file://)</strong>：瀏覽器會封鎖模組按鈕與表格輸入，請上傳至 GitHub Pages 後透過 <code>https://...github.io/...</code> 網址開啟。'
-              : '⚠️ <strong>偵測到 js/ 資料夾尚未同步更新至 v3.2.2（或缺少新增的 js/paf.js）</strong>：請先將壓縮檔完整解壓縮，確認 GitHub 的 <code>js/</code> 資料夾內已有 <code>state.js</code>、<code>calc.js</code>、<code>cloud.js</code>、<code>paf.js</code>、<code>ui.js</code> 共 5 個檔案並完成部署（約等 1 分鐘後按 Ctrl+F5 重整）。';
+              : '⚠️ <strong>偵測到 js/ 資料夾尚未同步更新至 v3.2.3（或缺少新增的 js/paf.js）</strong>：請先將壓縮檔完整解壓縮，確認 GitHub 的 <code>js/</code> 資料夾內已有 <code>state.js</code>、<code>calc.js</code>、<code>cloud.js</code>、<code>paf.js</code>、<code>ui.js</code> 共 5 個檔案並完成部署（約等 1 分鐘後按 Ctrl+F5 重整）。';
             b.classList.remove('hidden');
           }
         }
       }, 1800);
     });
   </script>
-  <script type="module" src="./js/ui.js?v=3.2.2"></script>
+  <script type="module" src="./js/ui.js?v=3.2.3"></script>
 </body>
 </html>
