@@ -7,11 +7,11 @@ import {
   clone, fmt, fmtDec, fmtCurrency, formatTaiwanFold, escapeHtml,
   createVoucherItemFromPreset, createBlankState,
   showToast, markDirty, updateHeaderStatusBar,
-} from './state.js?v=3.2.2';
+} from './state.js?v=3.2.3';
 import {
   getNoshowTierByRate, computeFinancialMetrics,
   exportInternalProjectCSV, exportExternalSafeCSV,
-} from './calc.js?v=3.2.2';
+} from './calc.js?v=3.2.3';
 import {
   initCloudStorage, saveConfigToCloud, syncFromGoogleSheet,
   openCloudSyncModal, closeCloudSyncModal, saveAndTestGasUrl, disconnectGasUrl, copyGasScriptCode,
@@ -21,11 +21,11 @@ import {
   openConfirmActionModal, closeConfirmActionModal, executeConfirmAction, executeSaveThenConfirmAction,
   handleQuickAttachmentUpload, removeProjectAttachment, renderProjectAttachmentsBar,
   openFileViewer, closeFileViewer, toggleFileViewerZoom, downloadCurrentViewerFile,
-} from './cloud.js?v=3.2.2';
+} from './cloud.js?v=3.2.3';
 import {
   renderExternalDocument, updateExtQuoteField,
   openPafModal, closePafModal, updatePafDraftField, downloadVoucherPafWordDoc,
-} from './paf.js?v=3.2.2';
+} from './paf.js?v=3.2.3';
 
 // =============================================================================
 // METADATA, TABS & EXAMPLE LOADER
@@ -639,9 +639,11 @@ function renderTopKPICards(m) {
   if (!el) return;
   const taxPct = Math.round(m.taxRate * 100);
   const isUnderTarget = m.realMarginRate < ctx.config.targetMarginRate - 0.05;
-  const intSub = m.extraSelfPayFulfillCost > 0
-    ? `未稅 ${fmtCurrency(m.totalInternalCostUntaxed)}（票面履約 ${fmtCurrency(m.voucherOnlyFulfillCost)} + 超額履約 ${fmtCurrency(m.extraSelfPayFulfillCost)}${m.extraInternalCost > 0 ? ` + 額外 ${fmtCurrency(m.extraInternalCost)}` : ''}）`
-    : `未稅 ${fmtCurrency(m.totalInternalCostUntaxed)}（票面履約 ${fmtCurrency(m.voucherOnlyFulfillCost)}${m.extraInternalCost > 0 ? ` + 額外 ${fmtCurrency(m.extraInternalCost)}` : ''}）`;
+  const voucherIntCost = m.voucherOnlyFulfillCost + m.extraInternalCost;
+  const voucherIntCostUntaxed = Math.round(voucherIntCost / (1 + m.taxRate));
+  const intSub = m.extraInternalCost > 0
+    ? `未稅 ${fmtCurrency(voucherIntCostUntaxed)}（票面履約 ${fmtCurrency(m.voucherOnlyFulfillCost)} + 額外 ${fmtCurrency(m.extraInternalCost)}）`
+    : `未稅 ${fmtCurrency(voucherIntCostUntaxed)}（僅計本批票券履約 ${fmtCurrency(m.voucherOnlyFulfillCost)}）`;
 
   el.innerHTML = `
     <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm tabular-nums">
@@ -650,8 +652,8 @@ function renderTopKPICards(m) {
       <div class="text-[11px] text-slate-500 mt-1">未稅換算：${fmtCurrency(m.ticketRevenueUntaxed)} ｜ ${formatTaiwanFold(m.discountPct)}</div>
     </div>
     <div class="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm tabular-nums">
-      <div class="text-xs font-semibold text-amber-800">🏢 WeMo 內部總成本（含稅 ${taxPct}%）</div>
-      <div class="text-2xl font-extrabold text-amber-700 mt-1">${fmtCurrency(m.totalInternalCost)}</div>
+      <div class="text-xs font-semibold text-amber-800">🏢 本批票券履約成本（含稅 ${taxPct}%）</div>
+      <div class="text-2xl font-extrabold text-amber-700 mt-1">${fmtCurrency(voucherIntCost)}</div>
       <div class="text-[11px] text-slate-500 mt-1">${intSub}</div>
     </div>
     <div class="bg-white rounded-2xl border border-rose-200 p-4 shadow-sm tabular-nums">
@@ -828,8 +830,8 @@ export function renderAll(options = {}) {
   document.getElementById('realPerspectiveTitle').textContent = isV2 ? '視角二：階段 2 實際結算毛利' : '視角二：營運預估真實毛利';
   document.getElementById('realTicketRev').textContent = fmtCurrency(m.ticketRevenue);
   document.getElementById('realExtraRev').textContent = `+${fmtCurrency(m.extraSelfPayRevenue)}`;
-  document.getElementById('realInternalCostLabel').textContent = `③ WeMo 內部總成本 (履約 ${config.costRate}%)`;
-  document.getElementById('realInternalCost').textContent = `-${fmtCurrency(m.totalInternalCost)}`;
+  document.getElementById('realInternalCostLabel').textContent = `③ 本批票券履約成本 (${config.costRate}%)`;
+  document.getElementById('realInternalCost').textContent = `-${fmtCurrency(m.voucherOnlyFulfillCost + m.extraInternalCost)}`;
   document.getElementById('realExternalCost').textContent = `-${fmtCurrency(m.totalExternalCost)}`;
   document.getElementById('noshowSavedCost').textContent = `+${fmtCurrency(m.noshowSavedCost)}`;
   document.getElementById('realNetCash').textContent = fmtCurrency(m.netCashRetention);
@@ -1083,5 +1085,5 @@ renderExtraCostTemplates();
 bindInputEvents();
 initCloudStorage();
 
-window.__WEMO_VOUCHER_VER = '3.2.2';
+window.__WEMO_VOUCHER_VER = '3.2.3';
 document.getElementById('js-load-error-banner')?.classList.add('hidden');

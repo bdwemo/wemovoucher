@@ -321,8 +321,9 @@ export function formatTaiwanFold(discountPct) {
   const d = Number(discountPct) || 0;
   if (d <= 0) return '原價 (無折扣)';
   const remain = Number((100 - d).toFixed(2));
-  const foldVal = Number.isInteger(remain) ? remain : Math.round(remain * 10);
-  return `${foldVal} 折`;
+  const fold = remain / 10; // 例如 12.5% OFF -> 87.5 / 10 = 8.75 折；5% OFF -> 95 / 10 = 9.5 折
+  const foldText = Number(fold.toFixed(2)).toString();
+  return `${foldText} 折`;
 }
 
 export function escapeHtml(str) {
