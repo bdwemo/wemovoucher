@@ -85,7 +85,6 @@
 
   <!-- Main Workspace -->
   <main class="flex-grow max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
-    <div id="js-load-error-banner" class="hidden rounded-2xl bg-rose-50 border-2 border-rose-400 text-rose-900 px-4 py-3.5 text-xs leading-relaxed shadow-sm no-print"></div>
 
     <!-- Project Metadata, Stage V1/V2 Control & Cloud Attachments Card -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-4 no-print">
@@ -1007,23 +1006,6 @@
       </div>
     </div>
   </div>
-
-  <script>
-    window.addEventListener('DOMContentLoaded', function() {
-      setTimeout(function() {
-        if (window.__WEMO_VOUCHER_VER !== '3.2.3') {
-          var b = document.getElementById('js-load-error-banner');
-          if (b) {
-            var isLocal = location.protocol === 'file:';
-            b.innerHTML = isLocal
-              ? '⚠️ <strong>目前為本機直接開啟 (file://)</strong>：瀏覽器會封鎖模組按鈕與表格輸入，請上傳至 GitHub Pages 後透過 <code>https://...github.io/...</code> 網址開啟。'
-              : '⚠️ <strong>偵測到 js/ 資料夾尚未同步更新至 v3.2.3（或缺少新增的 js/paf.js）</strong>：請先將壓縮檔完整解壓縮，確認 GitHub 的 <code>js/</code> 資料夾內已有 <code>state.js</code>、<code>calc.js</code>、<code>cloud.js</code>、<code>paf.js</code>、<code>ui.js</code> 共 5 個檔案並完成部署（約等 1 分鐘後按 Ctrl+F5 重整）。';
-            b.classList.remove('hidden');
-          }
-        }
-      }, 1800);
-    });
-  </script>
-  <script type="module" src="./js/ui.js?v=3.2.3"></script>
+  <script type="module" src="./js/ui.js"></script>
 </body>
 </html>
