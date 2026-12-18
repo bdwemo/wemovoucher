@@ -47,6 +47,7 @@ export function computeFinancialMetrics(opts = {}) {
     ? Number(state.v2ActualAvgRide)
     : v1AvgRide;
 
+  const includeExtraSelfPay = state.includeExtraSelfPay !== false;
   const v1NoshowRate = Math.max(0, Math.min(95, Number(state.noshowRate) || 0));
   const v1NoshowRatio = v1NoshowRate / 100;
   const v1RedeemedRatio = 1 - v1NoshowRatio;
@@ -103,9 +104,11 @@ export function computeFinancialMetrics(opts = {}) {
 
     if (unitFace < activeAvgRide) {
       const perTicketExtra = activeAvgRide - unitFace;
-      itemExtraRev = itemRedeemed * perTicketExtra;
       itemVoucherCost = itemRedeemed * unitFace * costRatio;
-      itemExtraCost = itemExtraRev * costRatio;
+      if (includeExtraSelfPay) {
+        itemExtraRev = itemRedeemed * perTicketExtra;
+        itemExtraCost = itemExtraRev * costRatio;
+      }
     } else {
       const fullVoucherCost = itemRedeemed * unitFace * costRatio;
       if (state.underRideMode === 'avg') {
@@ -239,6 +242,7 @@ export function computeFinancialMetrics(opts = {}) {
 
   return {
     isV2,
+    includeExtraSelfPay,
     taxRate,
     activeAvgRide,
     v1NoshowRate,

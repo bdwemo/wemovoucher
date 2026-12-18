@@ -291,6 +291,13 @@ function setUnderRideMode(mode) {
   renderAll();
 }
 
+function setIncludeExtraSelfPay(flag) {
+  ctx.state.includeExtraSelfPay = Boolean(flag);
+  markDirty();
+  renderAll();
+  showToast(ctx.state.includeExtraSelfPay ? '已切換：計入客單超額自費（營運視角）' : '已切換：純看本批票券毛利（財務視角）', 'info');
+}
+
 function applyRecommendedDiscount(type) {
   const m = computeFinancialMetrics();
   const targetDisc = type === 'tier' ? m.tierMaxDiscount : m.marginLimitDiscount;
@@ -828,8 +835,28 @@ export function renderAll(options = {}) {
   document.getElementById('baseMarginRate').textContent = `${m.baseMarginRate.toFixed(1)}%`;
 
   document.getElementById('realPerspectiveTitle').textContent = isV2 ? '視角二：階段 2 實際結算毛利' : '視角二：營運預估真實毛利';
+  // 動態插入「是否計入客單超額自費」一鍵切換開關（免修改 index.html）
+  const realTitleEl = document.getElementById('realPerspectiveTitle');
+  if (realTitleEl && realTitleEl.parentElement) {
+    let toggleBar = document.getElementById('extra-selfpay-toggle-bar');
+    if (!toggleBar) {
+      toggleBar = document.createElement('div');
+      toggleBar.id = 'extra-selfpay-toggle-bar';
+      toggleBar.className = 'flex items-center gap-1 p-1 rounded-xl bg-white border border-emerald-200 mb-2.5 text-[11px]';
+      realTitleEl.parentElement.insertAdjacentElement('afterend', toggleBar);
+    }
+    const inc = m.includeExtraSelfPay !== false;
+    toggleBar.innerHTML = `
+      <button type="button" onclick="setIncludeExtraSelfPay(true)" class="flex-1 py-1 px-2 rounded-lg font-bold transition ${inc ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">含客單超額自費（營運）</button>
+      <button type="button" onclick="setIncludeExtraSelfPay(false)" class="flex-1 py-1 px-2 rounded-lg font-bold transition ${!inc ? 'bg-slate-800 text-white shadow-xs' : 'text-slate-600 hover:bg-slate-100'}">純看票券本身（財務）</button>
+    `;
+  }
   document.getElementById('realTicketRev').textContent = fmtCurrency(m.ticketRevenue);
-  document.getElementById('realExtraRev').textContent = `+${fmtCurrency(m.extraSelfPayRevenue)}`;
+  const extraRevEl = document.getElementById('realExtraRev');
+  if (extraRevEl) {
+    extraRevEl.textContent = m.includeExtraSelfPay ? `+${fmtCurrency(m.extraSelfPayRevenue)}` : '未計入 ($0)';
+    extraRevEl.className = m.includeExtraSelfPay ? 'font-semibold text-blue-700' : 'font-medium text-slate-400';
+  }
   document.getElementById('realInternalCostLabel').textContent = `③ 本批票券履約成本 (${config.costRate}%)`;
   document.getElementById('realInternalCost').textContent = `-${fmtCurrency(m.voucherOnlyFulfillCost + m.extraInternalCost)}`;
   document.getElementById('realExternalCost').textContent = `-${fmtCurrency(m.totalExternalCost)}`;
@@ -1060,7 +1087,7 @@ Object.assign(window, {
   addPresetToCart, resetCartToSingle, updateCartItemField, removeCartItem, fillToListPrice,
   lockV1AndEnterV2, returnToV1, updateV2ItemRedeemed, updateV2ItemNoshowCount, applyV2QuickPreset,
   updateV2AvgRide, finalizeV2Settlement, unlockV2Settlement,
-  selectNoshowTier, setUnderRideMode, applyRecommendedDiscount,
+  selectNoshowTier, setUnderRideMode, setIncludeExtraSelfPay, applyRecommendedDiscount,
   addExtraCostFromTemplate, updateExtraCostField, removeExtraCostItem,
   toggleMatrixModal, applyMatrixCell, toggleSettingsDrawer, saveConfigAndClose, resetDefaultConfig, copyQuoteSummary,
   exportInternalProjectCSV, exportExternalSafeCSV, updateExtQuoteField,

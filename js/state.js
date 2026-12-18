@@ -33,7 +33,6 @@ export const EXTRA_COST_TEMPLATES = [
   { label: '💸 實體券印刷費', costOwner: 'external', name: '實體騎乘券印刷費', vendorName: '印刷廠商', calcType: 'perTicket', unitValue: 2, note: '依總發行單券張數計價' },
   { label: '💸 物流寄送費', costOwner: 'external', name: '票券掛號／宅配寄送費', vendorName: '物流廠商', calcType: 'fixed', unitValue: 1500, note: '固定總價' },
   { label: '💸 外部通路／代理分潤', costOwner: 'external', name: '外部通路手續費／分潤', vendorName: '通路／代理商', calcType: 'pctOfRevenue', unitValue: 5, note: '依客戶實付成交價百分比計價' },
-  { label: '💸 序號平台／API 費', costOwner: 'external', name: '第三方序號平台／串接費', vendorName: '系統廠商', calcType: 'fixed', unitValue: 5000, note: '外部系統開通與發碼費' },
   { label: '🏢 內部營運／設定成本', costOwner: 'internal', name: 'WeMo 內部活動與序號設定費', vendorName: 'WeMo 內部', calcType: 'fixed', unitValue: 2000, note: '不需對外匯款之內部作業成本' },
 ];
 
@@ -238,6 +237,7 @@ export function createBlankState() {
     voucherItems: [createVoucherItemFromPreset('v30')],
     noshowRate: 10.0,
     underRideMode: 'face', // 'face' | 'avg'
+    includeExtraSelfPay: true,
     actualDiscount: 12.5,
     extraCosts: [],
     attachments: [],
@@ -287,6 +287,7 @@ export function normalizeProjectState(raw) {
   if (!s.stage) s.stage = 'v1';
   if (s.v2Finalized === undefined) s.v2Finalized = false;
   if (!s.activeTab) s.activeTab = 'internal';
+  if (s.includeExtraSelfPay === undefined) s.includeExtraSelfPay = true;
   return s;
 }
 
