@@ -2,6 +2,13 @@
 // js/state.js — 騎乘券企業採購平台 3.2：預設規格、系統參數、共用狀態與工具函式
 // =============================================================================
 
+
+export const PLATFORM_LINKS = {
+  voucher: 'https://bdwemo.github.io/wemovoucher/',
+  ad: 'https://bdwemo.github.io/wemoadprice/',
+  rental: 'https://bdwemo.github.io/wemorental/',
+};
+
 export const DEFAULT_GAS_WEBAPP_URL = '';
 
 export const LS_KEYS = {
@@ -221,6 +228,7 @@ export function createBlankState() {
     createdAt: null,
     updatedAt: null,
     projectName: '新騎乘券採購專案',
+    bundleCode: '',
     clientName: '',
     handlerName: '',
     objective: '拓展 WeMo 企業騎乘券採購營收與會員騎乘活躍度',
